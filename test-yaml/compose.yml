@@ -1,0 +1,24 @@
+version: '3.1'
+
+services:
+  nginx:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      - NGINX_HOST=foobar.com
+      - NGINX_PORT=80
+
+  python:
+    build:
+      context: ./app
+      dockerfile: /home/ubuntu/test-yaml/app/frontend/Dockerfile.api
+    ports:
+      - "5000:5000"
+
+
+      
+
+
